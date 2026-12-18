@@ -41,10 +41,10 @@ MCP server ── exposes search_documents, get_page, list_documents to Claude C
 
 | Tag | Day | What works |
 | --- | --- | --- |
-| `week-1` | 7 | Upload a PDF in the browser, parse it, store one row per page |
-| `week-2` | 14 | Hybrid search + rerank, grounded Q&A with citations, retrieval metrics on a golden set |
+| `week-1` | 7 | Upload a PDF in the browser and see it listed after a restart |
+| `week-2` | 14 | PDF parsing, hybrid search + rerank, grounded Q&A with citations, retrieval metrics on a golden set |
 | `week-3` | 21 | Schema-based extraction, MCP server, compare-documents workflow, vision for scanned pages |
-| `v1.0` | 30 | Evals, tracing, guardrails, CI, case study and demo |
+| `v1.0` | 30 | Evals, tracing, guardrails with a red-team suite, CI, system design doc, case study and demo |
 
 ## Data model (first cut)
 
@@ -64,7 +64,7 @@ capstone/
 ├── backend/        FastAPI app
 ├── frontend/       React app
 ├── mcp_server/     MCP server over the backend
-├── evals/          golden.jsonl and eval scripts
+├── evals/          golden.jsonl, redteam.jsonl and eval scripts
 ├── docker-compose.yml
 └── README.md
 ```

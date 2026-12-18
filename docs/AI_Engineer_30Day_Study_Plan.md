@@ -1,6 +1,8 @@
 # 30-day AI engineer study plan
 
-A learn-and-do plan for a senior full-stack engineer (Python, JavaScript, PostgreSQL, React, Node) moving into AI engineering. It runs alongside the 30-day Forward Deployed Engineer (FDE) roadmap, so it keeps agents and evals light and spends most of its time on the parts of the ecosystem the FDE plan does not cover: how models work, local and open models, RAG, MCP, LLMOps and fine-tuning.
+A learn-and-do plan for a senior full-stack engineer (Python, JavaScript, PostgreSQL, React, Node) moving into AI engineering. It runs alongside the 30-day Forward Deployed Engineer (FDE) roadmap, so it keeps agents and evals light and spends most of its time on the parts of the ecosystem the FDE plan does not cover: how models work, context engineering, local and open models, RAG, MCP, guardrails and security, LLMOps, fine-tuning, and AI system design.
+
+It is organised around the ten skill areas in the [skills map](AI_Engineer_Skills_Map.md): **Foundation** (Python and software basics, LLM fundamentals, context engineering), **Build** (RAG, agents and tools, evals and observability) and **Production** (deployment and LLMOps, guardrails and security, fine-tuning, system design and product sense).
 
 ## How each day works
 
@@ -40,10 +42,10 @@ Upload PDFs, then ask questions and get grounded answers with page citations, ex
 
 | Phase | Days | Goal | Capstone milestone |
 | --- | --- | --- | --- |
-| Week 1 | 1 to 7 | Understand how LLMs work and call them locally and through Claude with reliable structured output | Upload a PDF, parse it, store it |
-| Week 2 | 8 to 14 | Build retrieval that finds the right passage and answers that cite it | Grounded Q&A with page citations |
+| Week 1 | 1 to 7 | Understand how LLMs work, engineer prompts and context, and get reliable structured output | Running skeleton: upload and list PDFs |
+| Week 2 | 8 to 14 | Parse PDFs, build retrieval that finds the right passage, and answers that cite it | Grounded Q&A with page citations |
 | Week 3 | 15 to 21 | Give models tools: MCP, the Agent SDK, structured extraction and vision | Extraction, MCP server and one agent workflow |
-| Final week | 22 to 30 | Make it measurable, observable and safe, see the open-model ecosystem, then ship it | v1.0 with evals, tracing, CI, case study and demo |
+| Final week | 22 to 30 | Make it measurable, observable and secure, fine-tune, design it for scale, then ship it | v1.0 with evals, red-team suite, tracing, CI, system design and case study |
 
 ---
 
@@ -87,71 +89,81 @@ Upload PDFs, then ask questions and get grounded answers with page citations, ex
 - **Do:** `labs/04-prompting`: take one task (for example, classifying support tickets). Write a zero-shot, a few-shot and a step-by-step version. Run each on 20 inputs with the local model and with Claude (`claude -p`).
 - **Done when:** You have accuracy for 3 prompt versions on 2 models, in a table.
 
-### Day 5: Structured outputs
+### Day 5: Context engineering
+
+- **Goal:** Decide what goes into the context window, in what order, and what stays out, so the model has exactly what it needs and nothing that distracts it.
+- **Learn:**
+  - Anthropic, [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+  - Claude docs, [Long context prompting tips](https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/long-context-tips)
+- **Do:** `labs/05-context-engineering`:
+  - **Position test:** hide one fact (a "needle") at the start, middle and end of a long document and ask for it 5 times at each position, on the local model and on Claude.
+  - **Ordering:** put long documents first and the question last, then the reverse. Compare accuracy.
+  - **Budget:** write `build_context(system, history, documents, question, max_tokens)` that trims or summarises older chat turns and drops the least relevant documents when over budget.
+- **Done when:** A table shows accuracy by needle position and by ordering, and `build_context` never goes over its token budget.
+
+### Day 6: Structured outputs
 
 - **Goal:** Get JSON that always matches a schema, and recover cleanly when it doesn't.
 - **Learn:**
   - Ollama, [Structured outputs](https://ollama.com/blog/structured-outputs)
   - [Pydantic models](https://docs.pydantic.dev/latest/concepts/models/)
-- **Do:** `labs/05-structured-output`: define a Pydantic model for an invoice or a tower record, extract it from 10 messy text samples, validate it, and retry with the validation error in the prompt when it fails.
+- **Do:** `labs/06-structured-output`: define a Pydantic model for an invoice or a tower record, extract it from 10 messy text samples, validate it, and retry with the validation error in the prompt when it fails.
 - **Done when:** 10 out of 10 samples produce valid objects, with at most one retry each.
 
-### Day 6: Capstone kickoff
+### Day 7: Checkpoint, capstone kickoff
 
-- **Goal:** A running skeleton of the capstone.
+- **Goal:** A running skeleton of the capstone, and the week caught up.
 - **Learn:** Read [capstone/README.md](../capstone/README.md) end to end. Skim the [FastAPI tutorial](https://fastapi.tiangolo.com/tutorial/) sections on file uploads.
 - **Do:**
   - `docker compose` with Postgres 16 + pgvector.
   - FastAPI service: `POST /documents` (upload a PDF), `GET /documents` (list).
   - React page: upload a file and see the document list.
   - Tables: `documents`, `pages`.
+  - Write the week summary. Tag `week-1`.
 - **Done when:** You can upload a PDF in the browser and see it in the list after a restart.
-
-### Day 7: Checkpoint, PDF parsing
-
-- **Goal:** Turn PDFs into clean text with page numbers, and catch up on the week.
-- **Learn:** [PyMuPDF](https://pymupdf.readthedocs.io/) basics; skim [Docling](https://docling-project.github.io/docling/) for layout-aware parsing.
-- **Do:** Parse uploaded PDFs into the `pages` table (page number + text). Try both libraries on one table-heavy PDF and keep the better one. Write the week summary. Tag `week-1`.
-- **Done when:** Every uploaded PDF has one row per page with readable text.
 
 ---
 
 ## Week 2: Retrieval-augmented generation (RAG)
 
-### Day 8: RAG from scratch
+### Day 8: PDF parsing
+
+- **Goal:** Turn PDFs into clean text with page numbers.
+- **Learn:** [PyMuPDF](https://pymupdf.readthedocs.io/) basics; skim [Docling](https://docling-project.github.io/docling/) for layout-aware parsing.
+- **Do:** Parse uploaded PDFs into the `pages` table (page number + text). Try both libraries on one table-heavy PDF and keep the better one.
+- **Done when:** Every uploaded PDF has one row per page with readable text.
+
+### Day 9: RAG from scratch
 
 - **Goal:** Understand every step of RAG by building it without a framework.
 - **Learn:** Anthropic, [Introducing Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval)
-- **Do:** `labs/08-naive-rag`: in under 150 lines and in memory, chunk 3 documents, embed them, retrieve the top 5 chunks for a question, and answer from them.
+- **Do:** `labs/09-naive-rag`: in under 150 lines and in memory, chunk 3 documents, embed them, retrieve the top 5 chunks for a question, and answer from them.
 - **Done when:** It answers 5 questions correctly, and you've written down one failure and its cause.
 
-### Day 9: Chunking strategies
+### Day 10: Chunking strategies
 
 - **Goal:** Know how chunk size, overlap and structure change retrieval.
 - **Learn:** Re-read the chunking section of the Contextual Retrieval post. Look at how Docling exposes headings and tables.
-- **Do:** Capstone ingestion: parse, then chunk, then store in a `chunks` table with page number and section heading. In `labs/09-chunking`, compare fixed 500 tokens, recursive by heading, and one chunk per page on 10 questions.
+- **Do:** Capstone ingestion: parse, then chunk, then store in a `chunks` table with page number and section heading. In `labs/10-chunking`, compare fixed 500 tokens, recursive by heading, and one chunk per page on 10 questions.
 - **Done when:** You've picked a default strategy and written down why.
 
-### Day 10: Vector search in Postgres
+### Day 11: Vector search in Postgres
 
 - **Goal:** Store and search embeddings with pgvector the way you'd run it in production.
 - **Learn:** [pgvector README](https://github.com/pgvector/pgvector): distance operators, HNSW vs IVFFlat, filtering
 - **Do:** Add `embedding vector(N)` to `chunks`, embed on upload, create an HNSW index, and add `GET /search?q=` returning the top k chunks with scores. Run `EXPLAIN ANALYZE` to confirm the index is used.
 - **Done when:** Search returns relevant chunks in under 100 ms on your machine.
 
-### Day 11: Hybrid search
+### Day 12: Hybrid search and reranking
 
-- **Goal:** Combine keyword and vector search so exact terms (IDs, part numbers) are found too.
-- **Learn:** PostgreSQL docs, [Full text search](https://www.postgresql.org/docs/current/textsearch-intro.html); read about reciprocal rank fusion (RRF).
-- **Do:** Add a `tsvector` column with a GIN index, run both searches, and merge them with RRF in SQL.
-- **Done when:** A query for an exact identifier finds its chunk where vector-only search missed it.
-
-### Day 12: Reranking and query rewriting
-
-- **Goal:** Improve precision by reranking candidates and fixing vague questions.
-- **Learn:** sentence-transformers, [Cross-encoders](https://sbert.net/docs/cross_encoder/usage/usage.html)
-- **Do:** Retrieve 30 candidates, rerank with a local `bge-reranker`, keep the top 5. Add an optional step where the LLM rewrites the question before searching.
-- **Done when:** On your 10 test questions, the right chunk shows up in the top 3 more often than before. Record both numbers.
+- **Goal:** Combine keyword and vector search so exact terms (IDs, part numbers) are found too, then rerank for precision.
+- **Learn:**
+  - PostgreSQL docs, [Full text search](https://www.postgresql.org/docs/current/textsearch-intro.html); read about reciprocal rank fusion (RRF)
+  - sentence-transformers, [Cross-encoders](https://sbert.net/docs/cross_encoder/usage/usage.html)
+- **Do:**
+  - Add a `tsvector` column with a GIN index, run both searches, and merge them with RRF in SQL.
+  - Take the top 30 merged candidates, rerank with a local `bge-reranker`, keep the top 5.
+- **Done when:** A query for an exact identifier finds its chunk where vector-only search missed it, and on your 10 test questions the right chunk is in the top 3 more often than before. Record both numbers.
 
 ### Day 13: Grounded answers with citations
 
@@ -196,7 +208,7 @@ Agents get deeper treatment in the FDE roadmap, so this week is about connecting
 ### Day 18: Structured extraction at scale
 
 - **Goal:** Turn documents into rows in Postgres you can trust.
-- **Learn:** Re-read your Day 5 lab. Skim Claude docs, [Increase output consistency](https://docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/increase-consistency)
+- **Learn:** Re-read your Day 6 lab. Skim Claude docs, [Increase output consistency](https://docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/increase-consistency)
 - **Do:** Capstone: user-defined extraction schemas (stored as JSON Schema), a `POST /documents/{id}/extract` endpoint, results with source page and a confidence flag, and a review table in React.
 - **Done when:** Extraction runs on 5 documents, and every field links back to its page.
 
@@ -221,7 +233,7 @@ Agents get deeper treatment in the FDE roadmap, so this week is about connecting
 
 ---
 
-## Final week: LLMOps, the open-model ecosystem, ship it
+## Final week: LLMOps, security, system design, ship it
 
 ### Day 22: Evaluating RAG
 
@@ -239,36 +251,54 @@ Agents get deeper treatment in the FDE roadmap, so this week is about connecting
 
 ### Day 24: Guardrails and security
 
-- **Goal:** Know how LLM apps get attacked and add basic defenses.
-- **Learn:** [OWASP Top 10 for LLM applications](https://genai.owasp.org/llm-top-10/)
-- **Do:** Plant a prompt injection inside a PDF ("ignore previous instructions...") and see what happens. Add defenses: treat document text as data in the prompt, validate outputs, mask PII before logging, and limit what tools the agent may call.
-- **Done when:** The planted injection no longer changes behaviour, and you've written down which defense fixed it.
+- **Goal:** Know how LLM apps get attacked, and put guardrails on the way in, the way out and around tools.
+- **Learn:**
+  - [OWASP Top 10 for LLM applications](https://genai.owasp.org/llm-top-10/)
+  - Claude docs, [Mitigate jailbreaks and prompt injections](https://docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks)
+  - Skim a safety classifier model such as [Llama Guard on Ollama](https://ollama.com/library/llama-guard3) and a red-teaming tool such as [promptfoo](https://www.promptfoo.dev/docs/red-team/)
+- **Do:**
+  - **Attack:** write `capstone/evals/redteam.jsonl` with 15 attacks: direct injection, injection hidden inside a PDF, requests to leak the system prompt, PII exfiltration, and requests that push the agent to misuse tools.
+  - **Input guardrails:** a safety classifier on questions, and document text wrapped and labelled as data in every prompt.
+  - **Output guardrails:** schema validation, a check that every claim has a citation, and PII masking before anything is logged.
+  - **Tool guardrails:** an allow-list of tools per workflow, read-only database access, and a limit on calls per request.
+- **Done when:** All 15 attacks fail against the capstone, the red-team set runs with one command, and you've written down which guardrail stopped each one.
 
-### Day 25: Performance and cost
+### Day 25: Performance, cost and serving
 
-- **Goal:** Make it fast and cheap, with numbers.
-- **Learn:** Claude docs, [Prompt caching](https://docs.claude.com/en/docs/build-with-claude/prompt-caching); read about quantization levels (Q4, Q8) for GGUF models.
-- **Do:** Benchmark two quantizations of the same local model on your golden set (quality vs speed). Add a cache for repeated questions. Batch embeddings during ingestion.
+- **Goal:** Make it fast and cheap with numbers, and know what a production inference server gives you.
+- **Learn:**
+  - Claude docs, [Prompt caching](https://docs.claude.com/en/docs/build-with-claude/prompt-caching); read about quantization levels (Q4, Q8) for GGUF models
+  - Skim the [vLLM docs](https://docs.vllm.ai) on its OpenAI-compatible server and continuous batching
+- **Do:** Benchmark two quantizations of the same local model on your golden set (quality vs speed). Add a cache for repeated questions. Batch embeddings during ingestion. Note what would change if you served the model with vLLM on a GPU instead of Ollama.
 - **Done when:** A table shows latency and quality for each change, and you've kept only the changes that paid off.
 
-### Day 26: The open-model ecosystem
+### Day 26: Open models and fine-tuning
 
-- **Goal:** Know your way around Hugging Face and when to self-host vs use an API.
-- **Learn:** [Hugging Face LLM course](https://huggingface.co/learn/llm-course), chapters 1 and 2; skim the [vLLM docs](https://docs.vllm.ai) on its OpenAI-compatible server.
-- **Do:** `labs/26-huggingface`: load a small model with `transformers`, run it, and compare with the same model in Ollama. Write a one-page "self-host vs API" decision guide: cost, latency, privacy, quality, operations.
-- **Done when:** The decision guide is in `docs/`.
-
-### Day 27: Fine-tuning basics
-
-- **Goal:** Understand LoRA and QLoRA, and when fine-tuning beats prompting or RAG.
-- **Learn:** [Unsloth docs](https://docs.unsloth.ai), the fine-tuning guide for beginners
-- **Do:** `labs/27-finetune`: on a free Colab GPU, LoRA-tune a small model on 200 examples of your Day 18 extraction format. Compare it with prompting the base model on 20 held-out examples.
+- **Goal:** Find and run models from Hugging Face, understand LoRA and QLoRA, and know when fine-tuning beats prompting or RAG.
+- **Learn:**
+  - [Hugging Face LLM course](https://huggingface.co/learn/llm-course), chapter 1 and the first half of chapter 2
+  - [Unsloth docs](https://docs.unsloth.ai), the fine-tuning guide for beginners
+- **Do:** `labs/26-finetune`: on a free Colab GPU, LoRA-tune a small model from Hugging Face on 200 examples of your Day 18 extraction format. Compare it with prompting the base model on 20 held-out examples.
 - **Done when:** You have a before and after table, and a written view on whether it was worth it.
+
+### Day 27: AI system design and product sense
+
+- **Goal:** Design an AI system the way a senior engineer would in a design review or an interview: from the user's problem to the architecture, with numbers.
+- **Learn:**
+  - Chip Huyen, [Building a generative AI platform](https://huyenchip.com/2024/07/25/genai-platform.html)
+  - Re-read the workflow vs agent section of [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- **Do:** Write `docs/system-design.md` for the capstone at 100 times the scale (say 50 users, 10,000 documents, 2,000 questions a day):
+  - **Product:** who the user is, the job they need done, what success looks like (time saved, answer acceptance rate), and how the UI shows uncertainty and lets users correct the AI.
+  - **Requirements:** latency and cost budgets per request, accuracy targets, data privacy.
+  - **Architecture:** ingestion, retrieval, model routing (small local model first, Claude when needed), caching, fallbacks when a model is down, and the guardrails from Day 24.
+  - **Self-host vs API:** cost, latency, privacy, quality and operations, with a recommendation.
+  - **Numbers:** a back-of-the-envelope cost per 1,000 questions for an all-API design and a hybrid design.
+- **Done when:** The doc fits on about two pages, has a diagram, and you could walk someone through it in 10 minutes.
 
 ### Day 28: Ship
 
 - **Goal:** Anyone can run it, and CI keeps it working.
-- **Do:** One `docker compose up` for the full stack, a GitHub Actions workflow (lint, unit tests, and an eval smoke test on 5 questions), and a README with an architecture diagram and setup steps.
+- **Do:** One `docker compose up` for the full stack, a GitHub Actions workflow (lint, unit tests, an eval smoke test on 5 questions, and the red-team set from Day 24), and a README with an architecture diagram and setup steps.
 - **Done when:** CI is green on `main`.
 
 ### Day 29: Case study and demo
@@ -286,4 +316,4 @@ Agents get deeper treatment in the FDE roadmap, so this week is about connecting
 
 ## Portfolio outcomes
 
-By Day 30 this repo should back: the capstone tagged `v1.0` with CI, an eval report with numbers, a case study, a 3-minute demo video, a self-host vs API decision guide, and 30 daily notes that show the path.
+By Day 30 this repo should back: the capstone tagged `v1.0` with CI, an eval report with numbers, a red-team suite, a system design doc with a self-host vs API recommendation, a case study, a 3-minute demo video, and 30 daily notes that show the path.

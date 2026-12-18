@@ -9,17 +9,17 @@ Tick a day when its **Done when** check is true and `notes/day-NN.md` is written
 - [ ] Day 2: Tokens, context windows and sampling
 - [ ] Day 3: Transformers and embeddings, the intuition
 - [ ] Day 4: Prompt engineering that holds up
-- [ ] Day 5: Structured outputs
-- [ ] Day 6: Capstone kickoff
-- [ ] Day 7: Checkpoint, PDF parsing
+- [ ] Day 5: Context engineering
+- [ ] Day 6: Structured outputs
+- [ ] Day 7: Checkpoint, capstone kickoff
 
 ## Week 2: RAG
 
-- [ ] Day 8: RAG from scratch
-- [ ] Day 9: Chunking strategies
-- [ ] Day 10: Vector search in Postgres
-- [ ] Day 11: Hybrid search
-- [ ] Day 12: Reranking and query rewriting
+- [ ] Day 8: PDF parsing
+- [ ] Day 9: RAG from scratch
+- [ ] Day 10: Chunking strategies
+- [ ] Day 11: Vector search in Postgres
+- [ ] Day 12: Hybrid search and reranking
 - [ ] Day 13: Grounded answers with citations
 - [ ] Day 14: Checkpoint, measure retrieval
 
@@ -33,14 +33,14 @@ Tick a day when its **Done when** check is true and `notes/day-NN.md` is written
 - [ ] Day 20: Multimodal
 - [ ] Day 21: Checkpoint
 
-## Final week: LLMOps, ecosystem, ship
+## Final week: LLMOps, security, system design, ship
 
 - [ ] Day 22: Evaluating RAG
 - [ ] Day 23: Observability and tracing
 - [ ] Day 24: Guardrails and security
-- [ ] Day 25: Performance and cost
-- [ ] Day 26: The open-model ecosystem
-- [ ] Day 27: Fine-tuning basics
+- [ ] Day 25: Performance, cost and serving
+- [ ] Day 26: Open models and fine-tuning
+- [ ] Day 27: AI system design and product sense
 - [ ] Day 28: Ship
 - [ ] Day 29: Case study and demo
 - [ ] Day 30: Checkpoint and retrospective

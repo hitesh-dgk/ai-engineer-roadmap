@@ -1,11 +1,11 @@
 # ai-engineer-roadmap
 
-A 30-day, learn-and-build journey from senior full-stack engineer to AI engineer. Every day I learn one part of the AI ecosystem, prove it in a small lab, and add it to one capstone: a document intelligence platform with grounded Q&A, structured extraction, MCP, evals and tracing. It runs alongside my 30-day FDE roadmap, so it spends its time on what that plan doesn't cover: how models work, local and open models, RAG, MCP, LLMOps and fine-tuning.
+A 30-day, learn-and-build journey from senior full-stack engineer to AI engineer. Every day I learn one part of the AI ecosystem, prove it in a small lab, and add it to one capstone: a document intelligence platform with grounded Q&A, structured extraction, MCP, evals and tracing. It runs alongside my 30-day FDE roadmap, so it spends its time on what that plan doesn't cover: how models work, context engineering, local and open models, RAG, MCP, guardrails and security, LLMOps, fine-tuning, and AI system design.
 
 ## The plan
 
 - [30-day study plan](docs/AI_Engineer_30Day_Study_Plan.md)
-- [AI engineer skills map](docs/AI_Engineer_Skills_Map.md) (score yourself on Day 1 and Day 30)
+- [AI engineer skills map](docs/AI_Engineer_Skills_Map.md): ten skill areas across Foundation, Build and Production (score yourself on Day 1 and Day 30)
 - [Capstone spec](capstone/README.md)
 - [Progress checklist](PROGRESS.md)
 
@@ -15,10 +15,10 @@ Every day has a goal, resources to read first, a hands-on task and a done check.
 
 | Phase | Days | Goal | Capstone milestone |
 | --- | --- | --- | --- |
-| Week 1 | 1 to 7 | Understand how LLMs work; call them locally and through Claude with reliable structured output | Upload, parse and store PDFs |
-| Week 2 | 8 to 14 | Retrieval that finds the right passage and answers that cite it | Grounded Q&A with page citations |
+| Week 1 | 1 to 7 | How LLMs work, prompt and context engineering, reliable structured output | Running skeleton: upload and list PDFs |
+| Week 2 | 8 to 14 | PDF parsing, retrieval that finds the right passage, answers that cite it | Grounded Q&A with page citations |
 | Week 3 | 15 to 21 | Tools, MCP, the Agent SDK, structured extraction and vision | Extraction, MCP server, compare-documents workflow |
-| Final week | 22 to 30 | Evals, tracing, guardrails, the open-model ecosystem, then ship | v1.0 with CI, case study and demo |
+| Final week | 22 to 30 | Evals, tracing, guardrails and security, fine-tuning, system design, then ship | v1.0 with red-team suite, CI, system design and case study |
 
 ## Stack
 
@@ -47,7 +47,7 @@ Daily notes live in [notes/](notes/). Start each day by copying [notes/TEMPLATE.
 
 ## Portfolio outcomes
 
-By Day 30 this repo should back: the capstone tagged `v1.0` with CI, an eval report with numbers, a case study, a 3-minute demo video, a self-host vs API decision guide, and 30 daily notes.
+By Day 30 this repo should back: the capstone tagged `v1.0` with CI, an eval report with numbers, a red-team suite, a system design doc, a case study, a 3-minute demo video, and 30 daily notes.
 
 ## License
 

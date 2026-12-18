@@ -8,10 +8,10 @@ Small, throwaway experiments, one folder per lab: `labs/NN-name/`, where NN is t
 | 2 | `02-tokens-sampling` | Tokens, context windows, temperature |
 | 3 | `03-embeddings` | Embeddings and cosine similarity |
 | 4 | `04-prompting` | Prompt versions compared on two models |
-| 5 | `05-structured-output` | Pydantic-validated JSON with retries |
-| 8 | `08-naive-rag` | RAG from scratch, in memory |
-| 9 | `09-chunking` | Chunking strategies compared |
+| 5 | `05-context-engineering` | Needle position, ordering and a context budget |
+| 6 | `06-structured-output` | Pydantic-validated JSON with retries |
+| 9 | `09-naive-rag` | RAG from scratch, in memory |
+| 10 | `10-chunking` | Chunking strategies compared |
 | 15 | `15-tool-use` | The tool-calling loop by hand |
 | 17 | `17-agent-sdk` | Claude Agent SDK over the MCP server |
-| 26 | `26-huggingface` | transformers vs Ollama |
-| 27 | `27-finetune` | LoRA fine-tune vs prompting |
+| 26 | `26-finetune` | LoRA fine-tune vs prompting |
