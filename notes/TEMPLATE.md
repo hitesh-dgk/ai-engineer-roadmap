@@ -2,7 +2,7 @@
 
 **Date:** YYYY-MM-DD
 **Time spent:** h
-**Phase:** Week N
+**Phase:** N
 
 ## Goal for today
 
