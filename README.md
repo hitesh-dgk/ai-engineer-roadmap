@@ -17,8 +17,8 @@ Every day has a goal, resources to read first, a hands-on task and a done check.
 | --- | --- | --- | --- |
 | Week 1 | 1 to 7 | How LLMs work, prompt and context engineering, reliable structured output | Running skeleton: upload and list PDFs |
 | Week 2 | 8 to 14 | PDF parsing, retrieval that finds the right passage, answers that cite it | Grounded Q&A with page citations |
-| Week 3 | 15 to 21 | Tools, MCP, the Agent SDK, structured extraction and vision | Extraction, MCP server, compare-documents workflow |
-| Final week | 22 to 30 | Evals, tracing, guardrails and security, fine-tuning, system design, then ship | v1.0 with red-team suite, CI, system design and case study |
+| Week 3 | 15 to 21 | Tools, MCP, the Agent SDK, LangGraph with a human in the loop, extraction, multimodal RAG | Extraction with human review, MCP server, LangGraph workflow |
+| Final week | 22 to 30 | Evals, tracing, guardrails and security, cost (semantic cache, cascading), fine-tuning, system design, then ship to the cloud | v1.0 deployed, with red-team suite, CI, system design and case study |
 
 ## Stack
 
@@ -26,7 +26,8 @@ Every day has a goal, resources to read first, a hands-on task and a done check.
 - **Backend:** Python 3.12, FastAPI, Pydantic
 - **Data:** PostgreSQL 16 with pgvector and full-text search
 - **Frontend:** React (Vite + TypeScript)
-- **Ops:** Docker Compose, GitHub Actions, Langfuse or Phoenix for tracing
+- **Agent frameworks:** hand-written tool loops first, then the Claude Agent SDK and LangGraph
+- **Ops:** Docker Compose, GitHub Actions, LangSmith and Langfuse for tracing, Azure or AWS for deployment
 
 ## Repository layout
 
@@ -47,7 +48,7 @@ Daily notes live in [notes/](notes/). Start each day by copying [notes/TEMPLATE.
 
 ## Portfolio outcomes
 
-By Day 30 this repo should back: the capstone tagged `v1.0` with CI, an eval report with numbers, a red-team suite, a system design doc, a case study, a 3-minute demo video, and 30 daily notes.
+By Day 30 this repo should back: the capstone tagged `v1.0` with CI and a cloud deployment, an eval report with numbers, a red-team suite, a system design doc, a case study, a 3-minute demo video, two public posts, and 30 daily notes.
 
 ## License
 

@@ -44,8 +44,8 @@ Upload PDFs, then ask questions and get grounded answers with page citations, ex
 | --- | --- | --- | --- |
 | Week 1 | 1 to 7 | Understand how LLMs work, engineer prompts and context, and get reliable structured output | Running skeleton: upload and list PDFs |
 | Week 2 | 8 to 14 | Parse PDFs, build retrieval that finds the right passage, and answers that cite it | Grounded Q&A with page citations |
-| Week 3 | 15 to 21 | Give models tools: MCP, the Agent SDK, structured extraction and vision | Extraction, MCP server and one agent workflow |
-| Final week | 22 to 30 | Make it measurable, observable and secure, fine-tune, design it for scale, then ship it | v1.0 with evals, red-team suite, tracing, CI, system design and case study |
+| Week 3 | 15 to 21 | Give models tools: MCP, the Agent SDK, LangGraph with a human in the loop, structured extraction and multimodal RAG | Extraction with human review, MCP server, LangGraph workflow |
+| Final week | 22 to 30 | Make it measurable, observable and secure, cut cost, fine-tune, design it for scale, then ship it to the cloud | v1.0 deployed, with evals, red-team suite, tracing, CI, system design and case study |
 
 ---
 
@@ -65,11 +65,11 @@ Upload PDFs, then ask questions and get grounded answers with page citations, ex
 
 ### Day 2: Tokens, context windows and sampling
 
-- **Goal:** Explain what a token is, why context windows matter, and what temperature and top-p change.
+- **Goal:** Explain what a token is, why context windows matter, and what temperature, top-p and top-k change.
 - **Learn:** Andrej Karpathy, [Let's build the GPT Tokenizer](https://www.youtube.com/watch?v=zduSFxRajkE) (watch the first 45 minutes)
 - **Do:** `labs/02-tokens-sampling`:
   - Count tokens for the same text in English, Hindi and code. Note the differences.
-  - Run the same prompt 5 times at temperature 0, 0.7 and 1.2. Record how outputs vary.
+  - Run the same prompt 5 times at temperature 0, 0.7 and 1.2, then vary top-p and top-k at a fixed temperature. Record how outputs vary.
   - Push a long document past the model's context window (`num_ctx`) and record what breaks.
 - **Done when:** A table in your notes shows token counts and variation per temperature.
 
@@ -126,18 +126,19 @@ Upload PDFs, then ask questions and get grounded answers with page citations, ex
 
 ## Week 2: Retrieval-augmented generation (RAG)
 
-### Day 8: PDF parsing
+### Day 8: PDF parsing with Docling
 
-- **Goal:** Turn PDFs into clean text with page numbers.
-- **Learn:** [PyMuPDF](https://pymupdf.readthedocs.io/) basics; skim [Docling](https://docling-project.github.io/docling/) for layout-aware parsing.
-- **Do:** Parse uploaded PDFs into the `pages` table (page number + text). Try both libraries on one table-heavy PDF and keep the better one.
-- **Done when:** Every uploaded PDF has one row per page with readable text.
+- **Goal:** Turn PDFs into clean, structured text with page numbers, headings and tables.
+- **Learn:** [Docling docs](https://docling-project.github.io/docling/) (layout analysis, table export, Markdown output); [PyMuPDF](https://pymupdf.readthedocs.io/) basics as the fast, simple baseline.
+- **Do:** Parse uploaded PDFs into the `pages` table (page number, text, and tables as Markdown or JSON). Run Docling and PyMuPDF on one table-heavy PDF (a tower survey PDF is ideal) and compare text quality, table fidelity and speed. Keep the winner as the default.
+- **Done when:** Every uploaded PDF has one row per page with readable text, tables come through as tables, and your notes have the comparison.
 
 ### Day 9: RAG from scratch
 
 - **Goal:** Understand every step of RAG by building it without a framework.
 - **Learn:** Anthropic, [Introducing Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval)
 - **Do:** `labs/09-naive-rag`: in under 150 lines and in memory, chunk 3 documents, embed them, retrieve the top 5 chunks for a question, and answer from them.
+  - **Bonus (30 minutes):** rebuild the same pipeline with LangChain (`ChatOllama`, `OllamaEmbeddings`, an in-memory vector store) and note what the framework hides from you.
 - **Done when:** It answers 5 questions correctly, and you've written down one failure and its cause.
 
 ### Day 10: Chunking strategies
@@ -176,7 +177,8 @@ Upload PDFs, then ask questions and get grounded answers with page citations, ex
 
 - **Goal:** Numbers, not vibes.
 - **Do:** Write a golden set of 20 questions with the expected document and page (`capstone/evals/golden.jsonl`). Script hit rate@5 and MRR for vector, hybrid, and hybrid + rerank. Write the week summary. Tag `week-2`.
-- **Done when:** A table in your notes compares the three setups.
+  - **Share it:** post a short write-up on LinkedIn or X about what moved your retrieval numbers. Two weeks in is a good time for the first post.
+- **Done when:** A table in your notes compares the three setups, and the post is live.
 
 ---
 
@@ -194,8 +196,8 @@ Agents get deeper treatment in the FDE roadmap, so this week is about connecting
 ### Day 16: Model Context Protocol (MCP)
 
 - **Goal:** Expose your capstone to any MCP client.
-- **Learn:** [modelcontextprotocol.io](https://modelcontextprotocol.io) introduction and the Python SDK quickstart for servers
-- **Do:** `capstone/mcp_server`: tools `search_documents`, `get_page`, `list_documents`. Connect it to Claude Code or Claude Desktop and ask questions about your PDFs.
+- **Learn:** [modelcontextprotocol.io](https://modelcontextprotocol.io) introduction and the Python SDK quickstarts for servers and clients
+- **Do:** `capstone/mcp_server`: tools `search_documents`, `get_page`, `list_documents`. Connect it to Claude Code or Claude Desktop and ask questions about your PDFs. Then write a 30-line MCP client that lists the tools and calls one, so you've seen both sides of the protocol.
 - **Done when:** Claude answers a question about your documents using your MCP server.
 
 ### Day 17: Claude Agent SDK
@@ -212,23 +214,33 @@ Agents get deeper treatment in the FDE roadmap, so this week is about connecting
 - **Do:** Capstone: user-defined extraction schemas (stored as JSON Schema), a `POST /documents/{id}/extract` endpoint, results with source page and a confidence flag, and a review table in React.
 - **Done when:** Extraction runs on 5 documents, and every field links back to its page.
 
-### Day 19: One agent workflow in the capstone
+### Day 19: LangGraph workflow with a human in the loop
 
-- **Goal:** Pick the simplest pattern that works: a workflow before an agent.
-- **Learn:** Re-read the workflow patterns in Building effective agents (prompt chaining, routing, orchestrator and workers).
-- **Do:** Build "Compare documents": the user picks 2 or more documents and a question, and the system answers in a side-by-side table with citations. Start as a fixed chain. Only switch to an agent if the chain can't do it, and write down which you chose and why.
-- **Done when:** The comparison works on 3 document pairs.
+- **Goal:** Build a stateful workflow in LangGraph, the agent framework employers ask for most, with routing, a human approval step and tracing in LangSmith.
+- **Learn:**
+  - [LangGraph docs](https://docs.langchain.com/oss/python/langgraph/overview): state, nodes, edges, conditional routing and persistence
+  - LangChain docs, [Human in the loop](https://docs.langchain.com/oss/python/langchain/human-in-the-loop)
+  - [LangSmith docs](https://docs.langchain.com/langsmith/home): traces, runs and cost tracking (free tier)
+  - Re-read the workflow patterns in Building effective agents (prompt chaining, routing, orchestrator and workers)
+- **Do:** `capstone/backend/workflows`: one LangGraph graph with two routes.
+  - **Compare documents:** the user picks 2 or more documents and a question, and gets a side-by-side table with citations.
+  - **Review extraction:** runs the Day 18 extraction, and when any field's confidence is low the graph pauses (`interrupt`) until a person approves or corrects it in the React review table. Only then is the row saved.
+  - Turn on LangSmith tracing and look at one full run. In your notes, compare the LangGraph version with the hand-written tool loop from Day 15: what did the framework give you, and what did it cost?
+- **Done when:** Comparison works on 3 document pairs, a low-confidence extraction waits for approval and resumes after it, and both show up as traces in LangSmith.
 
-### Day 20: Multimodal
+### Day 20: Multimodal RAG
 
-- **Goal:** Handle scanned pages, diagrams and photos.
+- **Goal:** Answer questions about the parts of a PDF that plain text misses: tables, drawings, scans and photos.
 - **Learn:** Claude docs, [Vision](https://docs.claude.com/en/docs/build-with-claude/vision); the vision models in the [Ollama library](https://ollama.com/search?c=vision)
-- **Do:** For pages with little extracted text, render the page to an image and have a local vision model (or Claude) describe it. Store the description as a chunk so search can find it.
-- **Done when:** A question about a diagram-only page gets a correct, cited answer.
+- **Do:**
+  - **Tables:** store each Docling table as its own chunk (Markdown plus a one-line summary), so questions about numbers find the table.
+  - **Images and scans:** for figures and for pages with little extracted text, render the image and have a local vision model (or Claude) describe it. Store the description as a chunk that links to the image.
+  - **Answers:** when a retrieved chunk is an image, show the image next to the answer in React.
+- **Done when:** A question about a table value and a question about a diagram-only page both get correct, cited answers.
 
 ### Day 21: Checkpoint
 
-- **Do:** Catch up, clean up, write the week summary, tag `week-3`. Update the capstone README with what works now.
+- **Do:** Catch up (Day 19 is the longest day of the week, so use this time if it ran over), clean up, write the week summary, tag `week-3`. Update the capstone README with what works now.
 - **Done when:** A fresh clone runs with `docker compose up` and the README steps.
 
 ---
@@ -245,7 +257,7 @@ Agents get deeper treatment in the FDE roadmap, so this week is about connecting
 ### Day 23: Observability and tracing
 
 - **Goal:** See every step of every request: prompt, retrieved chunks, tokens, latency.
-- **Learn:** [Langfuse docs](https://langfuse.com/docs) (it can be self-hosted with Docker), or [Arize Phoenix](https://arize.com/docs/phoenix)
+- **Learn:** [Langfuse docs](https://langfuse.com/docs) (it can be self-hosted with Docker), or [Arize Phoenix](https://arize.com/docs/phoenix). You already have LangSmith on the LangGraph workflow from Day 19, so note how the two compare.
 - **Do:** Trace `/ask`, `/extract` and the agent workflow. Add a simple dashboard: p50 and p95 latency and tokens per request.
 - **Done when:** You can open one slow request and see which step was slow.
 
@@ -267,10 +279,14 @@ Agents get deeper treatment in the FDE roadmap, so this week is about connecting
 
 - **Goal:** Make it fast and cheap with numbers, and know what a production inference server gives you.
 - **Learn:**
-  - Claude docs, [Prompt caching](https://docs.claude.com/en/docs/build-with-claude/prompt-caching); read about quantization levels (Q4, Q8) for GGUF models
+  - Claude docs, [Prompt caching](https://docs.claude.com/en/docs/build-with-claude/prompt-caching); read about semantic caching (cache by meaning, not exact text) and about quantization levels (Q4, Q8) for GGUF models
   - Skim the [vLLM docs](https://docs.vllm.ai) on its OpenAI-compatible server and continuous batching
-- **Do:** Benchmark two quantizations of the same local model on your golden set (quality vs speed). Add a cache for repeated questions. Batch embeddings during ingestion. Note what would change if you served the model with vLLM on a GPU instead of Ollama.
-- **Done when:** A table shows latency and quality for each change, and you've kept only the changes that paid off.
+- **Do:**
+  - **Semantic cache:** embed each question, and when a new one is close enough to a cached one (pick the threshold from your golden set), return the cached answer. Store it in Postgres with pgvector.
+  - **Model cascading:** answer with the small local model first, and escalate to a larger model or Claude only when the answer has no citations or a low self-rated confidence. Log which tier answered.
+  - **Rate limiting:** limit requests per user and per minute on `/ask` and `/extract`, and return a clear error when the limit is hit.
+  - Benchmark two quantizations of the same local model on your golden set (quality vs speed), and batch embeddings during ingestion.
+- **Done when:** A table shows latency, quality and the share of requests answered by each tier for each change, and you've kept only the changes that paid off.
 
 ### Day 26: Open models and fine-tuning
 
@@ -295,25 +311,44 @@ Agents get deeper treatment in the FDE roadmap, so this week is about connecting
   - **Numbers:** a back-of-the-envelope cost per 1,000 questions for an all-API design and a hybrid design.
 - **Done when:** The doc fits on about two pages, has a diagram, and you could walk someone through it in 10 minutes.
 
-### Day 28: Ship
+### Day 28: Ship to the cloud
 
-- **Goal:** Anyone can run it, and CI keeps it working.
-- **Do:** One `docker compose up` for the full stack, a GitHub Actions workflow (lint, unit tests, an eval smoke test on 5 questions, and the red-team set from Day 24), and a README with an architecture diagram and setup steps.
-- **Done when:** CI is green on `main`.
+- **Goal:** Anyone can run it locally, it runs in the cloud, and CI keeps it working.
+- **Learn:** The quickstart for one cloud: [Azure Container Apps](https://learn.microsoft.com/en-us/azure/container-apps/quickstart-portal) or [AWS App Runner](https://docs.aws.amazon.com/apprunner/latest/dg/getting-started.html). Skim what [Azure AI Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-azure-ai-foundry) and [Amazon Bedrock AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html) offer for hosting agents. Check which cloud the roles you want ask for.
+- **Do:**
+  - One `docker compose up` for the full stack locally.
+  - A GitHub Actions workflow: lint, unit tests, an eval smoke test on 5 questions, and the red-team set from Day 24.
+  - Deploy the backend and frontend to the cloud you picked, with managed Postgres (pgvector is available on Azure Database for PostgreSQL and on Amazon RDS). Without a GPU, run a small quantized model on CPU or point the model client at the cloud's hosted models. Keep secrets in the cloud's secret store.
+  - Set a budget alert, and tear the deployment down after you record the demo.
+- **Done when:** CI is green on `main` and the app answers a question at a public URL.
 
-### Day 29: Case study and demo
+### Day 29: Case study, demo and post
 
-- **Goal:** Explain what you built, why, and how well it works.
-- **Do:** Write `docs/case-study.md` (problem, architecture, key decisions, eval results, failure analysis, what's next). Record a 3-minute demo.
-- **Done when:** Someone who hasn't seen the project understands it from the case study alone.
+- **Goal:** Explain what you built, why, and how well it works, to an engineer and to a non-technical stakeholder.
+- **Do:**
+  - Write `docs/case-study.md`: problem, architecture diagram, key decisions, eval results, failure analysis, cost per 1,000 questions, what's next. Update the README with the diagram and setup steps.
+  - Record a 3-minute demo.
+  - Publish a post on LinkedIn or X with the demo and the one lesson you'd share with another engineer.
+- **Done when:** Someone who hasn't seen the project understands it from the case study alone, and the post is live.
 
 ### Day 30: Checkpoint and retrospective
 
-- **Do:** Tag `v1.0`. Re-score yourself on the [skills map](AI_Engineer_Skills_Map.md) and compare with Day 1. Write a retro: what stuck, what didn't, what the next 30 days should cover.
+- **Do:** Tag `v1.0`. Re-score yourself on the [skills map](AI_Engineer_Skills_Map.md) and compare with Day 1. Write a retro: what stuck, what didn't, and which of the topics under **After the 30 days** to take on next.
 - **Done when:** `v1.0` is tagged and the retro is in `notes/day-30.md`.
+
+---
+
+## After the 30 days
+
+Worth doing next, but left out so the 30 days stay focused on one deep, deployed system:
+
+- **DSPy:** declarative prompting and prompt optimizers. Try rebuilding the extraction step and let an optimizer tune it against your golden set.
+- **A first open-source contribution:** pick a "good first issue" in a library you used (Docling, LangGraph, Ragas, pgvector or an MCP SDK).
+- **Deeper cloud:** Kubernetes (AKS or EKS), ML pipelines and model monitoring on the cloud you picked.
+- **Multi-agent systems:** an orchestrator with worker agents in LangGraph, once a real problem needs more than one agent.
 
 ---
 
 ## Portfolio outcomes
 
-By Day 30 this repo should back: the capstone tagged `v1.0` with CI, an eval report with numbers, a red-team suite, a system design doc with a self-host vs API recommendation, a case study, a 3-minute demo video, and 30 daily notes that show the path.
+By Day 30 this repo should back: the capstone tagged `v1.0` with CI and a cloud deployment, an eval report with numbers, a red-team suite, a system design doc with a self-host vs API recommendation, a case study, a 3-minute demo video, two public posts, and 30 daily notes that show the path.

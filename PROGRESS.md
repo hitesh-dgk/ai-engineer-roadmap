@@ -15,7 +15,7 @@ Tick a day when its **Done when** check is true and `notes/day-NN.md` is written
 
 ## Week 2: RAG
 
-- [ ] Day 8: PDF parsing
+- [ ] Day 8: PDF parsing with Docling
 - [ ] Day 9: RAG from scratch
 - [ ] Day 10: Chunking strategies
 - [ ] Day 11: Vector search in Postgres
@@ -29,8 +29,8 @@ Tick a day when its **Done when** check is true and `notes/day-NN.md` is written
 - [ ] Day 16: Model Context Protocol (MCP)
 - [ ] Day 17: Claude Agent SDK
 - [ ] Day 18: Structured extraction at scale
-- [ ] Day 19: One agent workflow in the capstone
-- [ ] Day 20: Multimodal
+- [ ] Day 19: LangGraph workflow with a human in the loop
+- [ ] Day 20: Multimodal RAG
 - [ ] Day 21: Checkpoint
 
 ## Final week: LLMOps, security, system design, ship
@@ -41,8 +41,8 @@ Tick a day when its **Done when** check is true and `notes/day-NN.md` is written
 - [ ] Day 25: Performance, cost and serving
 - [ ] Day 26: Open models and fine-tuning
 - [ ] Day 27: AI system design and product sense
-- [ ] Day 28: Ship
-- [ ] Day 29: Case study and demo
+- [ ] Day 28: Ship to the cloud
+- [ ] Day 29: Case study, demo and post
 - [ ] Day 30: Checkpoint and retrospective
 
 ## Milestones
@@ -51,3 +51,6 @@ Tick a day when its **Done when** check is true and `notes/day-NN.md` is written
 - [ ] `week-2` tagged
 - [ ] `week-3` tagged
 - [ ] `v1.0` tagged
+- [ ] First post published (Day 14)
+- [ ] Capstone live in the cloud (Day 28)
+- [ ] Demo post published (Day 29)

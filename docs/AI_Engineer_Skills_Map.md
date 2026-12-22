@@ -13,13 +13,13 @@ The **Days** column shows where the 30-day plan covers each skill. **FDE** means
 | Foundation | 1 | Python and software basics | Every day (capstone), 7, 28 |
 | Foundation | 2 | LLM fundamentals | 1 to 4, 6 |
 | Foundation | 3 | Context engineering | 5, 13, 17 |
-| Build | 4 | RAG | 8 to 14 |
+| Build | 4 | RAG | 8 to 14, 20 |
 | Build | 5 | AI agents and tools | 15 to 20, FDE |
 | Build | 6 | Evals and observability | 14, 22, 23, FDE |
-| Production | 7 | Deployment and LLMOps | 25, 28 |
+| Production | 7 | Deployment and LLMOps | 19, 25, 28 |
 | Production | 8 | Guardrails and security | 24 |
 | Production | 9 | Fine-tuning | 26 |
-| Production | 10 | System design and product sense | 27, 29 |
+| Production | 10 | System design and product sense | 14, 27, 29 |
 
 ---
 
@@ -41,7 +41,7 @@ Your 12+ years in Python, PostgreSQL, React and Node already cover most of this.
 | Skill | What "good" looks like | Days | Day 1 | Day 30 |
 | --- | --- | --- | --- | --- |
 | How LLMs work | Explain tokens, embeddings, attention, pre-training and instruction tuning in plain words | 1 to 3 | | |
-| Sampling and limits | Know what temperature, top-p, max tokens and context limits do to output | 2 | | |
+| Sampling and limits | Know what temperature, top-p, top-k, max tokens and context limits do to output | 2 | | |
 | Embeddings and similarity | Pick an embedding model and a distance metric, and explain why | 3, 11 | | |
 | Prompt engineering | Role, instructions, examples, delimiters, step-by-step reasoning, tested against a dataset | 4 | | |
 | Structured outputs | Schema-validated JSON with retries | 6, 18 | | |
@@ -63,23 +63,24 @@ Your 12+ years in Python, PostgreSQL, React and Node already cover most of this.
 
 | Skill | What "good" looks like | Days | Day 1 | Day 30 |
 | --- | --- | --- | --- | --- |
-| Document parsing | Turn PDFs, including tables and scans, into clean text with structure | 8, 20 | | |
-| RAG from scratch | Build every step without a framework | 9 | | |
+| Document parsing | Turn PDFs, including tables and scans, into clean text with structure (Docling, PyMuPDF) | 8 | | |
+| RAG from scratch | Build every step without a framework, then see what LangChain hides | 9 | | |
 | Chunking | Choose a strategy and measure it | 10 | | |
 | Vector databases | pgvector with HNSW; know the alternatives (Qdrant, Pinecone, Weaviate) | 11 | | |
 | Hybrid search and reranking | Keyword + vector with RRF, then a cross-encoder | 12 | | |
 | Grounding and citations | Answers tied to sources; refuse when the sources don't say | 13 | | |
+| Multimodal RAG | Retrieve and answer from tables, figures and scanned pages | 20 | | |
 
 ### 5. AI agents and tools
 
 | Skill | What "good" looks like | Days | Day 1 | Day 30 |
 | --- | --- | --- | --- | --- |
 | Tool calling | Write the tool loop by hand | 15 | | |
-| MCP | Build and connect an MCP server | 16 | | |
-| Agent frameworks | Claude Agent SDK; know when LangGraph or similar helps and when it's overhead | 17, FDE | | |
+| MCP | Build an MCP server and a minimal client | 16 | | |
+| Agent frameworks | Claude Agent SDK and LangGraph (state, routing, persistence); know when a framework helps and when it's overhead | 17, 19, FDE | | |
+| Human in the loop | Pause a workflow for a person to approve or correct low-confidence output | 19 | | |
 | Structured extraction | Schema-driven extraction with source links | 18 | | |
 | Workflow vs agent | Pick the simplest pattern that works | 19, FDE | | |
-| Multimodal | Use vision models on scans, diagrams and photos | 20 | | |
 
 ### 6. Evals and observability
 
@@ -87,7 +88,7 @@ Your 12+ years in Python, PostgreSQL, React and Node already cover most of this.
 | --- | --- | --- | --- | --- |
 | Golden sets and retrieval metrics | Hit rate@k and MRR on a labelled set | 14 | | |
 | Answer quality evals | Faithfulness and correctness with an LLM judge, plus reading failures by hand | 22, FDE | | |
-| Tracing | See prompt, chunks, tool calls, tokens and latency per request | 23 | | |
+| Tracing | See prompt, chunks, tool calls, tokens and latency per request (LangSmith, Langfuse or Phoenix) | 19, 23 | | |
 | Eval gates in CI | A smoke eval that blocks a bad change | 28 | | |
 
 ## Production
@@ -97,9 +98,11 @@ Your 12+ years in Python, PostgreSQL, React and Node already cover most of this.
 | Skill | What "good" looks like | Days | Day 1 | Day 30 |
 | --- | --- | --- | --- | --- |
 | Local inference | Run and size models with Ollama; understand GGUF and quantization | 1, 25 | | |
-| Cost and latency | Caching, batching, model routing, quantization, with numbers | 25, FDE | | |
+| Cost and latency | Semantic caching, model cascading, batching, quantization, with numbers | 25, FDE | | |
+| Rate limiting | Per-user limits with clear errors | 25 | | |
 | Serving | Know what vLLM and similar servers give you over Ollama | 25 | | |
 | Shipping | Containers, CI, config and secrets, one-command setup | 28 | | |
+| Cloud deployment | Run the app on Azure or AWS with managed Postgres, secrets and a budget alert | 28 | | |
 
 ### 8. Guardrails and security
 
@@ -129,3 +132,8 @@ Your 12+ years in Python, PostgreSQL, React and Node already cover most of this.
 | Self-host vs API | Weigh cost, latency, privacy, quality and operations | 27 | | |
 | UX for AI | Show uncertainty and let users correct the AI | 13, 27 | | |
 | Communication | Explain the system and its limits in a case study and a 3-minute demo | 29 | | |
+| Visibility | Share what you build in public posts | 14, 29 | | |
+
+## After the 30 days
+
+Not scored here, but worth picking up next: DSPy, a first open-source contribution, Kubernetes and ML pipelines on your cloud, and multi-agent systems. See the end of the [study plan](AI_Engineer_30Day_Study_Plan.md#after-the-30-days).
