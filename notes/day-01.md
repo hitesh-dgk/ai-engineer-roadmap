@@ -4,6 +4,8 @@
 | --- | --- | --- | --- |
 | 2026-12-23 | 1. Foundations | 3 hours | [`labs/01-hello-llm`](../labs/01-hello-llm) |
 
+Questions and model answers: [qa/day-01.md](qa/day-01.md)
+
 ## Goal
 
 Know the main layers of the AI stack and have a local model answering me.

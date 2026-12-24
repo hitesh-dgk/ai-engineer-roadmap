@@ -4,6 +4,8 @@
 | --- | --- | --- | --- |
 | YYYY-MM-DD | N. <phase name> | <hours> | [`labs/NN-name`](../labs/NN-name) |
 
+Questions and model answers: [qa/day-NN.md](qa/day-NN.md)
+
 ## Goal
 
 <copy from the study plan>

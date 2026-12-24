@@ -6,7 +6,7 @@ Tick a day when its **Done when** check is true and `notes/day-NN.md` is written
 ## Phase 1: Foundations
 
 - [x] Day 1: The AI ecosystem map and your local setup
-- [ ] Day 2: Tokens, context windows and sampling
+- [x] Day 2: Tokens, context windows and sampling
 - [ ] Day 3: Transformers and embeddings, the intuition
 - [ ] Day 4: Classical ML vs LLMs
 - [ ] Day 5: Prompt engineering that holds up
