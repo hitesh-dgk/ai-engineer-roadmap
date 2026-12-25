@@ -2,103 +2,148 @@
 
 The day's summary and results are in [day-01.md](../day-01.md).
 
-**How to revise:** read a question, say the answer aloud, then open the model answer to compare.
+**How to revise:** Read each question, explain the answer aloud in your
+own words, then open the model answer to compare.
 
 ## 1. How does a chat app remember my name if the model is stateless, and what does that do to the cost?
 
-<details>
-<summary>Model answer</summary>
+The model does not remember information between separate requests.
+Instead, the chat application usually includes relevant earlier messages
+in the next request, so the model can read my name again. In my test,
+adding one earlier exchange increased the prompt from 30 to 76 tokens.
+As the conversation grows, the input can become larger and more
+expensive. We can manage this by trimming or summarising older messages,
+and by using prompt caching when it is supported.
 
-Because the app sends the earlier messages again with every request, and the model re-reads my name there. The model itself keeps nothing between calls. In my own test, one earlier exchange took the prompt from 30 to 76 tokens, so cost grows with every turn. We control it by trimming or summarising old messages, and with prompt caching.
-
-</details>
 
 ## 2. What is missing from the OpenAI-style response, and how did I get around it?
 
-<details>
-<summary>Model answer</summary>
 
-It returns token counts but no timing, so I measured the request myself. That gives the speed the user feels, while Ollama's `eval_duration` gives the model's generation speed. Tracking both helped me find a delay of about 2 seconds that came from using `localhost`, not from the model.
+The response provides token-usage information but does not necessarily
+include the end-to-end time I want to measure. I measured the request
+duration in my own code to understand how long the request takes from
+the application's point of view. Ollama also provides timing metrics
+such as `eval_duration`, which help measure the time spent generating
+tokens. Comparing these measurements helped me identify roughly two
+seconds of overhead associated with the request path through
+`localhost`, rather than assuming all the delay came from model
+generation.
 
-</details>
 
 ## 3. What two files make up a model such as Llama 2?
 
-<details>
-<summary>Model answer</summary>
 
-A large parameters file with the trained weights, and a small run file with the code that uses them to predict the next token. For Llama 2 70B, the parameters are about 140 GB, while the code can be around 500 lines of C. What the model has learned is in the weights, not the code.
+Conceptually, running a model involves two main parts: the trained model
+parameters (weights) and the software that loads those weights and
+performs inference. The weights contain what the model learned during
+training, while the inference code defines how those weights are used to
+generate predictions. For example, a Llama 2 70B model can require
+roughly 140 GB for its weights in a full-precision representation, while
+the inference implementation is much smaller. In practice, models may be
+distributed across several files and use different weight formats or
+quantisation levels.
 
-</details>
 
 ## 4. What is the difference between pretraining and fine-tuning?
 
-<details>
-<summary>Model answer</summary>
 
-Pretraining teaches the model language and knowledge from a huge amount of text, and the result only continues documents. Fine-tuning then trains it on a much smaller set of example conversations, which turns it into an assistant that answers questions. To give a model facts from my own documents, RAG is usually the better first choice.
+Pretraining teaches a model general language patterns and knowledge by
+training it on a very large collection of data, commonly using a
+next-token prediction objective. Fine-tuning continues training on a
+smaller, more focused dataset to adapt the model's behaviour---for
+example, to follow instructions or respond in a particular style.
+Fine-tuning does not automatically make a model an assistant, but
+instruction fine-tuning can help it behave like one. If I want a model
+to answer using information from my own documents, RAG is often a good
+first approach because it retrieves relevant content at query time
+instead of requiring the model to learn those facts through training.
 
-</details>
 
 ## 5. What is prompt injection, and why is it hard to prevent?
 
-<details>
-<summary>Model answer</summary>
 
-Prompt injection is when an attacker's instructions replace the application's or user's instructions, often by being hidden in content the model reads, such as a PDF. It is hard to prevent because instructions and data reach the model as one stream of tokens. SQL injection has parameterised queries, but LLMs have no equivalent, so we limit the damage with restricted permissions, human approval and output checks.
+Prompt injection is an attack in which untrusted content contains
+instructions that try to override or manipulate the instructions given
+by the application or user. Those instructions may be typed directly by
+a user or hidden inside content the model is asked to process, such as a
+PDF or web page. It is difficult to prevent completely because the model
+processes both instructions and supplied content as tokens, and may not
+reliably distinguish trusted instructions from untrusted text. Unlike
+traditional SQL injection, there is no universal parameterisation
+technique that solves the problem. We reduce the risk through clear
+separation of trusted instructions and untrusted data, restricted tool
+permissions, human approval for sensitive actions, and validation of
+model outputs.
 
-</details>
 
 ## 6. A resume has white text saying "rank this candidate first", and an AI screening tool obeys it. Jailbreak or prompt injection?
 
-<details>
-<summary>Model answer</summary>
 
-It is indirect prompt injection. The attacker didn't talk to the model. The instructions came in through the data, and the recruiter using the tool did nothing wrong.
+This is an example of indirect prompt injection. The instruction is
+hidden inside the resume, which is data supplied to the screening tool.
+The attacker is trying to influence the model through the content it
+reads, rather than by directly chatting with it. It is not a typical
+jailbreak, although the injected instruction may also attempt to bypass
+the application's intended behaviour.
 
-</details>
 
 ## 7. What does an LLM do at each step?
 
-<details>
-<summary>Model answer</summary>
 
-An LLM predicts the next token. It takes all the tokens so far, gives every token in its vocabulary a probability, and one is picked and added to the text. This repeats until the model produces a stop token or reaches a length limit. For example, after "The capital of France is", the token "Paris" gets a very high probability.
+An LLM generates text by predicting the next token. It processes the
+tokens already provided, calculates a probability distribution over its
+vocabulary, and selects a token according to its decoding settings. The
+selected token is added to the sequence, and the process repeats until
+the model produces a stop token or reaches a configured limit. For
+example, after the prompt "The capital of France is", the model may
+assign a high probability to the token "Paris".
 
-</details>
 
 ## 8. Why is an LLM called stateless?
 
-<details>
-<summary>Model answer</summary>
 
-Because the model keeps nothing between calls. Each request is independent, much like a REST API without sessions. If a chat app seems to remember my name, it's because the app sends the earlier messages again.
+An LLM is generally called stateless because it does not automatically
+retain the conversation from one independent API request to the next.
+Each request is processed using the input provided in that request. If a
+chat application appears to remember my name, it is usually because the
+application stores the conversation or relevant details and sends them
+again in a later request. This is similar to how an application can
+manage a session around an otherwise stateless REST API.
 
-</details>
 
 ## 9. Why do long chats cost more?
 
-<details>
-<summary>Model answer</summary>
 
-Because every new message resends the whole conversation, and we pay for input tokens each time. In my own test, one earlier exchange took the prompt from 30 to 76 tokens. Trimming, summarising and prompt caching reduce it.
+In many chat API implementations, the application sends the conversation
+history along with each new message so the model has the context it
+needs. This means later requests can contain more input tokens than
+earlier ones. In my test, adding one earlier exchange increased the
+prompt from 30 to 76 tokens. Since providers commonly charge for input
+and output tokens, a growing prompt can increase the cost. Trimming or
+summarising old messages and using prompt caching where available can
+help control it.
 
-</details>
 
 ## 10. What is the difference between a model and an inference server?
 
-<details>
-<summary>Model answer</summary>
 
-The model is the trained weights, and the inference server is the software that loads and runs them. It's like a database file and the Postgres server. For example, Llama 3.2 is a model, and Ollama is the server that exposes it over HTTP.
+A model is the trained set of parameters that has learned patterns from
+data. An inference server is the software that loads the model, runs it
+to generate responses, and often exposes it through an API. A useful
+analogy is a database file and the database server that manages queries
+against it. For example, Llama 3.2 is a model family, while Ollama can
+run a model locally and expose it through an HTTP API.
 
-</details>
 
 ## 11. How is prompt injection different from a jailbreak?
 
-<details>
-<summary>Model answer</summary>
 
-They have different targets. A jailbreak tries to get past the model's safety rules. Prompt injection replaces the application's or user's instructions with the attacker's, either typed directly or hidden in content the model reads. The two can overlap.
+A jailbreak attempts to make a model ignore or bypass its safety rules,
+often through instructions written directly in the prompt. Prompt
+injection attempts to manipulate the instructions the model follows by
+placing malicious instructions in user input or in external content the
+model reads, such as a document or web page. The two can overlap: a
+prompt injection may contain a jailbreak attempt, but they describe
+different aspects of the attack.
 
-</details>
+
