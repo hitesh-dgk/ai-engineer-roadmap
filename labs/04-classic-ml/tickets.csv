@@ -1,0 +1,301 @@
+text,label
+Zooming in makes the toolbar vanish.,bug
+"After the last update, the sidebar covers half the text.",bug
+"Transfer ownership to our new manager, please.",account
+The page is blank in Safari but fine in Chrome.,bug
+Would it be possible to import from Notion?,feature
+Please cancel my subscription and confirm there are no more fees.,billing
+Please support single sign-on on the basic plan.,feature
+Export to CSV gives an empty file.,bug
+Could you show prices in rupees?,feature
+Copy and paste removes all the formatting.,bug
+Could reports have our logo on them?,feature
+How about a map view for our sites?,feature
+Please bring back the compact view.,feature
+We need to onboard 30 new employees on Monday.,account
+The filter resets each time I change the page.,bug
+Can the renewal date be moved to the first of the month?,billing
+Let me pin important notes to the top.,feature
+The refund you promised two weeks ago has not reached my account.,billing
+Please stop the auto renewal before Friday.,billing
+Please think about colour-blind users when choosing chart colours.,feature
+Images upload sideways from my phone.,bug
+"I got an overdue notice, although everything is paid.",billing
+My changes disappear after I refresh.,bug
+Every link in the weekly email leads to a 404.,bug
+Can tasks repeat every second Friday?,feature
+Give us a way to mute one conversation.,feature
+Why is there a pending transaction from you on my statement?,billing
+I got a password reset email that I did not ask for.,account
+Can I pay by bank transfer instead of card?,billing
+Make the font size adjustable.,feature
+Can you support Hindi in the app?,feature
+Time zones are ignored when I schedule a meeting.,bug
+What do I lose if I go back to the free tier?,billing
+Any chance of an offline mode?,feature
+Remove the old phone number from my profile.,account
+Please send me the invoice for last month.,billing
+Can you split the payment into two parts?,billing
+We need an audit log of who changed what.,feature
+"More emoji reactions, please.",feature
+A shared team inbox is the one thing missing for us.,feature
+I closed my account in June. Why am I still paying?,billing
+I set up the workspace with my personal email by accident.,account
+I paid for the pro plan but it still shows the free one.,billing
+The reset email link opens a broken page.,bug
+There is a charge of 499 rupees that I do not recognise.,billing
+"Please add more chart types, such as a heatmap.",feature
+Voice notes would be a nice addition.,feature
+The invoice page throws an error when I click download.,bug
+"The form says the email is invalid, but it is correct.",bug
+A bulk delete option would help a lot.,feature
+Show me who is online right now.,feature
+The gift card balance is not showing at checkout.,billing
+I accidentally removed myself as the administrator.,account
+Keyboard shortcuts type letters instead of running commands.,bug
+"The backup finished, but the file cannot be opened.",bug
+Can we limit sign-ins to our office network?,account
+I was charged twice for my October subscription.,billing
+Allow us to rename the tabs.,feature
+Do you have plans for an AI assistant?,feature
+How do I update my job title?,account
+Can an intern have view-only access?,account
+Where can I find my user ID?,account
+Let me in! I have a presentation in ten minutes.,account
+Sorting by name puts Z before A whichever way I click.,bug
+Would you consider a public API?,feature
+Please let us reorder the columns.,feature
+I cancelled in March and you still took a payment in April.,billing
+The dashboard has been loading forever since this morning.,bug
+The receipt never arrived in my email.,billing
+How do I leave a workspace I was added to by mistake?,account
+The print view cuts off the last column.,bug
+I typed the wrong email when I signed up.,account
+The student discount has disappeared from my subscription.,billing
+The payment form crashes on Firefox.,bug
+Add a way to duplicate a project.,feature
+Our only admin is on leave and nobody else can add people.,account
+Video calls drop after exactly ten minutes.,bug
+Move me from the Pune team to the Mumbai team.,account
+Undo removes the whole document instead of the last word.,bug
+How do I set my language to Marathi?,account
+Nothing happens when I press Enter in the chat box.,bug
+Comments show up twice after posting.,bug
+Hindi text shows as empty boxes in the PDF.,bug
+Please let me set working hours so I am not disturbed.,feature
+My account says suspended. Why?,account
+An integration with Google Calendar would save us hours.,feature
+The desktop app opens off the screen when I unplug my monitor.,bug
+Change my role from editor to viewer.,account
+How do I connect our single sign-on provider?,account
+I miss the old layout. Can we have a switch?,feature
+Your prices page and my checkout page show different numbers.,billing
+I want to turn on two-step verification.,account
+I got married and need to update my last name.,account
+I would love a weekly summary by email.,feature
+We need the GST number printed on every invoice.,billing
+Can I have one profile for work and one for home?,account
+I no longer have access to the email I registered with.,account
+Automatic translation of messages would be amazing.,feature
+Fingerprint login on mobile would be much faster.,feature
+It logs me out every five minutes while I am working.,bug
+We need approvals before a post goes live.,feature
+We hit the limit and got an overage fee without any warning.,billing
+How do I sign out of all devices?,account
+Please unlock user 5521.,account
+Templates for common tasks would be handy.,feature
+What happens if my payment is late?,billing
+Your system took the payment three times in one minute.,billing
+It would help if invoices could be downloaded in bulk.,feature
+How do I change the email on my profile?,account
+The timer keeps running after I press stop.,bug
+The total on the invoice does not match the amount taken.,billing
+Our procurement team asks for a signed contract and a W-9.,billing
+Everything is slow today. Is something down?,bug
+Sound plays even when muted.,bug
+I need all receipts from the past year for my tax return.,billing
+Revoke the API key of our former developer.,account
+I want a copy of all my personal data.,account
+I never received the verification code.,account
+Please approve my request to join the design team.,account
+I was billed in dollars but I chose euros.,billing
+The scroll bar jumps back to the top while I read.,bug
+A progress bar for long imports would be reassuring.,feature
+Could you add keyboard shortcuts?,feature
+Let me save a search and reuse it.,feature
+Clicking Next skips two steps in the wizard.,bug
+"A Linux version, please!",feature
+Please delete my account and all my data.,account
+"Charge the other card, please. This one is maxed out.",billing
+Tags I add to one item appear on all of them.,bug
+Suggestion: show the word count while typing.,feature
+We want to sort tickets by priority.,feature
+I would like a desktop widget with my to-do list.,feature
+I removed two people last week but the cost did not change.,billing
+"A spinning wheel, then a white screen. Every single time.",bug
+Autocomplete keeps suggesting deleted projects.,bug
+Please add a dark mode.,feature
+Your webhook fires three times for one event.,bug
+"It says my email is already in use, but I never signed up.",account
+The integration with Slack stopped posting messages.,bug
+Stop sending me marketing emails.,account
+The discount code did not apply at checkout.,billing
+Please offer an option to archive old projects.,feature
+You owe me 30 dollars from the downgrade.,billing
+The counter says 5 unread but the inbox is empty.,bug
+It would be useful to compare two versions side by side.,feature
+Can you make the start page customisable?,feature
+Am I charged for users who have been deactivated?,billing
+I would like to deactivate my profile for a while.,account
+My free trial ended early and I was billed.,billing
+My daughter made an account and she is only eleven.,account
+I need access to the finance folder.,account
+"We paid already, yet the reminder emails keep coming.",billing
+How can I add a new team member?,account
+"A search box inside the settings page, please.",feature
+The coupon worked last month but not this time.,billing
+Do I keep my history if I change my email address?,account
+How much would it cost to add five more users?,billing
+Why do I need to verify my phone number?,account
+The backup codes were on my old laptop. What can I do?,account
+Two people editing at once overwrite each other.,bug
+Who in our company owns the workspace?,account
+What is your refund policy?,billing
+Reports take ten minutes now. They used to take seconds.,bug
+Is there a roadmap? We are waiting for custom fields.,feature
+Uploads over 10 MB fail without any message.,bug
+My card was declined but the money left my bank.,billing
+Unread badges never clear.,bug
+The sign-in link you emailed has expired.,account
+Can you resend invoice 20418 as a PDF?,billing
+Can you add WhatsApp notifications?,feature
+Dark mode makes the text unreadable.,bug
+Is the price per person or per team?,billing
+Add an option to print labels.,feature
+I want to colour code my folders.,feature
+Can we embed a report in our own website?,feature
+We only used the product for two days. Can we get a partial refund?,billing
+Can two people share one login?,account
+The app crashes when I open the settings page.,bug
+"I want my money back, this is not what I expected.",billing
+We changed our company domain. Can all logins move with it?,account
+Can you connect with Jira?,feature
+It would be great to export reports to Excel.,feature
+I signed up with Google but now want a normal password.,account
+The payment page says my postcode is invalid.,billing
+Our contractor should lose access tonight.,account
+I keep getting signed in to the wrong workspace.,account
+I cannot remember if I signed up with Apple or Facebook.,account
+The invoice shows the wrong company name.,billing
+Dates are one day off in the calendar view.,bug
+Do you plan to build an iPad version?,feature
+Which email did I use to register?,account
+Tagging people in comments would be useful.,feature
+Is tax included in the price on your website?,billing
+"Reactivate my old account, please. I closed it last year.",account
+Can guests be invited without creating an account?,account
+We could really use a Zapier connection.,feature
+Why did my price go up this month?,billing
+The save icon spins and never finishes.,bug
+The payment confirmation has somebody else's name on it.,billing
+Can I get an alert when a budget is nearly used up?,feature
+Let admins set a default time zone for everybody.,feature
+Do unused credits carry over to the next month?,billing
+Please explain the extra usage line on this bill.,billing
+Can you make me an admin of our workspace?,account
+Your competitor lets you undo a sent message. Will you?,feature
+My boss cannot see the folder I shared with her.,account
+Can the dashboard refresh by itself?,feature
+Do you accept UPI?,billing
+Please give Meera permission to approve reports.,account
+Can we switch from monthly to yearly payments?,billing
+My credit card expires soon. Where do I enter the new one?,billing
+What are the password rules?,account
+I wish I could schedule messages for later.,feature
+The profile picture I upload is always blurry.,bug
+Two members have the same name. How do we tell them apart?,account
+Notifications arrive hours late.,bug
+I forgot my password and need to reset it.,account
+How long can an account stay inactive before you remove it?,account
+The Android widget shows yesterday's numbers.,bug
+Could the app remember my last filter?,feature
+I would like to move our contract to net 60 terms.,billing
+"Kindly reverse yesterday's transaction, it was a mistake.",billing
+Drag and drop stopped working on Tuesday.,bug
+Someone signed in from another country. Was I hacked?,account
+The invitation I sent to my teammate has expired.,account
+Does the enterprise plan have a setup cost?,billing
+Let customers pay with PayPal.,feature
+You charged us for 12 seats but we only have 9 people.,billing
+Please send bills to accounts@ourcompany.example from now on.,billing
+Add support for scanning barcodes.,feature
+"Our quote said 20 percent off, but the bill has the full price.",billing
+The mobile app freezes on the splash screen.,bug
+My password is correct but it will not let me in.,account
+Hope you add nested folders soon.,feature
+"Please remove Ravi from our team, he has resigned.",account
+"Your status page says all good, yet nothing loads here.",bug
+I cannot scroll on the pricing page on my iPad.,bug
+How many days do I have to pay the invoice?,billing
+How do I merge two accounts into one?,account
+Login page shows a certificate warning.,bug
+Please make it possible to attach more than one file.,feature
+Our finance team needs a purchase order number on the bill.,billing
+"I upgraded halfway through the month, so what will I owe?",billing
+My old employer still controls my login.,account
+Someone changed my password and it was not me.,account
+Wrong currency again! Third month in a row.,billing
+"Search returns nothing, even for exact titles.",bug
+We would like to buy 50 licences. Who can give us a quote?,billing
+We were double billed after merging two workspaces.,billing
+The app drains my battery in two hours.,bug
+Attachments open as garbage text.,bug
+Can I pause my plan for two months without paying?,billing
+Think about adding a read receipt.,feature
+"The map loads, but the pins are in the ocean.",bug
+Special characters turn into question marks in the export.,bug
+Our team is asking for a Gantt chart.,feature
+My username is misspelled. Can it be changed?,account
+We get a timeout whenever more than 20 people join.,bug
+How do I get a refund for the annual plan?,billing
+I am locked out after too many attempts.,account
+The VAT rate on our last bill is wrong.,billing
+Percentages in the summary add up to 130.,bug
+It should warn me before I delete something.,feature
+Screen reader skips the main menu entirely.,bug
+The API sends back 403 with a valid key.,bug
+My recurring task was created 40 times overnight.,bug
+We would like to set our own user roles.,feature
+How do I see who has access to our files?,account
+What data do you store about me?,account
+Someone used my card to buy a subscription. I did not do this.,billing
+I am being asked for a code from an app I do not have.,account
+Being able to snooze a reminder would be perfect.,feature
+I lost the phone I used for two-factor login.,account
+The delete button does nothing.,bug
+Sync has been stuck at 99 percent for two days.,bug
+The latest version will not install on Windows 11.,bug
+The tooltip blocks the button I need to press.,bug
+Please update the billing address to our new office.,billing
+I see another customer's data in my report!,bug
+Files I deleted keep coming back.,bug
+How do I see what we have spent so far this year?,billing
+Charts show negative numbers that are not in my data.,bug
+Offline mode loses my work when I reconnect.,bug
+The security question is one I never set up.,account
+One idea: a checklist inside each task.,feature
+Will there be a way to comment on a single cell?,feature
+The total row does not add up.,bug
+"Downgrade us to the basic plan from next month, please.",billing
+Bulk edit changes only the first row.,bug
+I would pay extra for real-time collaboration.,feature
+"New phone, so the authenticator is empty. Help!",account
+We are a non-profit. Do you offer a lower price?,billing
+Which plan is cheapest for a team of four?,billing
+Is there a fee for cancelling early?,billing
+I get error 500 when I save a report.,bug
+"Allow larger uploads, 10 MB is too small.",feature
+Is it possible to hide my profile from other members?,account
+My bank says the payment was reversed. What now?,billing
+My colleague left. Please move their projects to me.,account
+Imported contacts have their first and last names swapped.,bug
