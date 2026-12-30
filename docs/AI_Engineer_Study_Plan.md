@@ -120,7 +120,7 @@ AI engineer roles ask for visible work and clear communication, so a small caree
 ### Day 4: Classical ML vs LLMs
 
 - **Goal:** Know where generative AI sits in the wider AI landscape (ML, deep learning, NLP, generative and agentic AI), and when a classical model beats an LLM.
-- **Learn:** scikit-learn, [Working with text data](https://scikit-learn.org/stable/tutorial/text_analytics/working_with_text_data.html); read about precision, recall and F1 in the scikit-learn [model evaluation guide](https://scikit-learn.org/stable/modules/model_evaluation.html).
+- **Learn:** scikit-learn, [Text feature extraction](https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction); read about precision, recall and F1 in the scikit-learn [model evaluation guide](https://scikit-learn.org/stable/modules/model_evaluation.html).
 - **Do:** `labs/04-classic-ml`: label 300 short texts into 4 classes (support tickets work well; generate them with Claude if you have none). Train a TF-IDF + logistic regression classifier, then classify the same test set with a local LLM zero-shot. Compare accuracy, F1 per class, latency and cost per 1,000 items.
 - **Done when:** A table compares both approaches, and you've written one paragraph on when you'd pick each. Keep this dataset: the next day's prompting lab reuses it.
 
