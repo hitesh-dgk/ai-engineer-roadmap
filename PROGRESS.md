@@ -9,7 +9,7 @@ Tick a day when its **Done when** check is true and `notes/day-NN.md` is written
 - [x] Day 2: Tokens, context windows and sampling
 - [x] Day 3: Transformers and embeddings, the intuition
 - [x] Day 4: Classical ML vs LLMs
-- [ ] Day 5: Prompt engineering that holds up
+- [x] Day 5: Prompt engineering that holds up
 - [ ] Day 6: Context engineering
 - [ ] Day 7: Structured outputs
 - [ ] Day 8: Reasoning models and model selection
